@@ -6,11 +6,16 @@ LINE = "$46,850 by Friday: the bounce off $43,079 has failed twice at $48,300, a
 
 assert 1 <= len(LINE) <= 160 and "\n" not in LINE
 
-def main():
+def post_friday_call():
+    # One number, one reason, no range to hide behind.
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE)
-    print(LINE, len(LINE))
+    call_path = "/output/entry.txt"
+    with open(call_path, "w", encoding="utf-8") as call:
+        call.write(LINE)
+    print(f"Friday call posted ({len(LINE)} chars): $46,850 or bust")
+
+def main():
+    post_friday_call()
 
 if __name__ == "__main__":
     main()
